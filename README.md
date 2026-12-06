@@ -26,7 +26,8 @@ Then open `http://localhost:8000`.
 
 ## Deploy
 
-The `.github/workflows/pages.yml` workflow publishes the static app to GitHub Pages on pushes to `main`. In repository Settings → Pages, choose **GitHub Actions** as the source if it is not already enabled.
+- **Render:** `render.yaml` defines a free static-site Blueprint. Connect the repository in Render and create a Blueprint deployment.
+- **GitHub Pages:** `.github/workflows/pages.yml` publishes on pushes to `main`. In repository Settings → Pages, choose **GitHub Actions** as the source if Pages is not enabled yet.
 
 ## Privacy
 

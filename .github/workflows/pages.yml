@@ -22,14 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate JavaScript syntax
+      - name: Validate inline JavaScript
         run: |
-          node -e "const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); const scripts=[...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m=>m[1]); if(!scripts.length) throw new Error('No inline script found'); scripts.forEach((s,i)=>fs.writeFileSync('/tmp/badgelab-'+i+'.js',s));"
-          node --check /tmp/badgelab-0.js
+          node -e "const fs=require('fs'); const h=fs.readFileSync('index.html','utf8'); const a=h.indexOf('<script>')+8; const b=h.indexOf('</script>',a); if(a<8||b<0) process.exit(1); fs.writeFileSync('/tmp/badgelab.js',h.slice(a,b));"
+          node --check /tmp/badgelab.js
       - uses: actions/configure-pages@v5
+      - name: Prepare static site
+        run: mkdir site && cp index.html site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
